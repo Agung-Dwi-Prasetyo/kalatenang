@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Tenang — Ruang Aman Digital Mandiri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1 class="brand-title">Kala Tenang</h1>
+          <p class="brand-sub">Intervensi Digital Mandiri untuk Regulasi Emosi</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-privacy">🔒 Anonim • Tanpa Login • Tersimpan Lokal</span>
+        <span class="badge badge-user">Hai, <strong class="user-name">Teman</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="Navigasi Fitur Utama">
+    <div class="container nav-inner">
+      <button class="tab-btn active" data-tab="ruang">Ruang Tenang</button>
+      <button class="tab-btn" data-tab="jurnal">Guided Journaling</button>
+      <button class="tab-btn" data-tab="napas">Latihan Pernapasan</button>
+      <button class="tab-btn" data-tab="butterfly">Butterfly Hug</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: RUANG TENANG & VALIDASI EMOSI -->
+    <section id="tab-ruang" class="tab-panel active">
+      <div class="card name-card">
+        <div class="name-card-header">
+          <div>
+            <h2>Boleh kenalan sebentar?</h2>
+            <p class="muted">Masukkan nama panggilanmu (opsional). Data ini hanya tersimpan di browser perangkatmu sendiri.</p>
+          </div>
+        </div>
+        <div class="name-input-row">
+          <input type="text" id="nicknameInput" maxlength="25" placeholder="Contoh: Faros (kosongkan jika ingin dipanggil Teman)" />
+          <button type="button" id="saveNameBtn" class="btn btn-primary">Sapa Saya</button>
+          <button type="button" id="resetNameBtn" class="btn btn-ghost">Anonim</button>
+        </div>
+      </div>
+
+      <div class="card mood-card">
+        <h2>Bagaimana perasaanmu saat ini, <span class="user-name">Teman</span>?</h2>
+        <p class="muted">Tidak ada emosi yang salah. Pilih kondisi yang paling menggambarkan dirimu sekarang untuk mendapatkan ruang validasi.</p>
+
+        <div class="mood-grid">
+          <button type="button" class="mood-btn" data-mood="overthinking">
+            <span class="mood-emoji">🌀</span>
+            <span class="mood-label">Overthinking</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="cemas">
+            <span class="mood-emoji">💓</span>
+            <span class="mood-label">Cemas &amp; Gelisah</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="lelah">
+            <span class="mood-emoji">🔋</span>
+            <span class="mood-label">Lelah Mental (Draining)</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="ragu">
+            <span class="mood-emoji">🪞</span>
+            <span class="mood-label">Meragukan Diri Sendiri</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="pendam">
+            <span class="mood-emoji">🤐</span>
+            <span class="mood-label">Memendam Perasaan</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="sedih">
+            <span class="mood-emoji">🌧️</span>
+            <span class="mood-label">Sedih &amp; Terpuruk</span>
+          </button>
+        </div>
+
+        <div id="validationBox" class="validation-box hidden" aria-live="polite">
+          <h3 id="valTitle" class="val-title"></h3>
+          <p id="valMessage" class="val-message"></p>
+          <div class="val-footer">
+            <p class="val-suggest-label">Langkah kecil yang bisa kamu coba sekarang:</p>
+            <div id="valActions" class="val-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GUIDED JOURNALING -->
+    <section id="tab-jurnal" class="tab-panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Guided Journaling untuk <span class="user-name">Teman</span></h2>
+            <p class="muted">Kamu tidak perlu bingung mulai menulis dari mana. Pilih topik panduan di bawah ini dan jawab sejujurnya.</p>
+          </div>
+        </div>
+
+        <div class="theme-pills" role="group" aria-label="Pilih Tema Jurnal">
+          <button type="button" class="theme-pill active" data-theme="overthinking">Mengurai Overthinking</button>
+          <button type="button" class="theme-pill" data-theme="selfesteem">Menguatkan Self-Esteem</button>
+          <button type="button" class="theme-pill" data-theme="pendam">Meluapkan Emosi Terpendam</button>
+        </div>
+
+        <form id="journalForm" class="journal-form">
+          <div class="prompt-group">
+            <label for="journalInput1" id="prompt1Label"></label>
+            <textarea id="journalInput1" rows="3" placeholder="Tuliskan apa yang ada di pikiranmu di sini..."></textarea>
+          </div>
+          <div class="prompt-group">
+            <label for="journalInput2" id="prompt2Label"></label>
+            <textarea id="journalInput2" rows="3" placeholder="Tidak perlu rapi, cukup jujur pada dirimu sendiri..."></textarea>
+          </div>
+          <div class="prompt-group">
+            <label for="journalInput3" id="prompt3Label"></label>
+            <textarea id="journalInput3" rows="3" placeholder="Tuliskan satu langkah atau penerimaan kecil hari ini..."></textarea>
+          </div>
+
+          <div class="journal-actions">
+            <button type="button" id="saveJournalBtn" class="btn btn-primary">Simpan di Perangkat (Privat)</button>
+            <button type="button" id="releaseJournalBtn" class="btn btn-warm">🍃 Lepaskan Pikiran (Hapus Tanpa Simpan)</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card saved-card">
+        <div class="saved-header">
+          <div>
+            <h3>Catatan Refleksi Tersimpan</h3>
+            <p class="muted">Hanya tersimpan di browser perangkat ini dan tidak dikirim ke server mana pun.</p>
+          </div>
+          <button type="button" id="clearAllJournalsBtn" class="btn btn-ghost btn-sm">Hapus Semua</button>
+        </div>
+        <div id="savedJournalsList" class="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LATIHAN PERNAPASAN -->
+    <section id="tab-napas" class="tab-panel">
+      <div class="card breath-card">
+        <h2>Latihan Pernapasan Terpandu</h2>
+        <p class="muted">Atur ritme napasmu untuk membantu sistem saraf kembali tenang, <span class="user-name">Teman</span>.</p>
+
+        <div class="breath-modes">
+          <button type="button" class="mode-pill active" data-mode="478">Teknik 4-7-8 (Meredakan Cemas)</button>
+          <button type="button" class="mode-pill" data-mode="box">Box Breathing 4-4-4-4 (Fokus &amp; Stabil)</button>
+        </div>
+
+        <div class="breath-stage">
+          <div id="breathCircle" class="breath-circle">
+            <span id="breathPhase" class="breath-phase">Siap</span>
+            <span id="breathTimer" class="breath-timer">—</span>
+          </div>
+        </div>
+
+        <p id="breathQuote" class="breath-quote">
+          Tekan tombol mulai di bawah saat kamu sudah duduk atau berbaring dengan nyaman, <span class="user-name">Teman</span>.
+        </p>
+
+        <div class="breath-controls">
+          <button type="button" id="startBreathBtn" class="btn btn-primary">Mulai Latihan</button>
+          <button type="button" id="stopBreathBtn" class="btn btn-ghost" disabled>Hentikan</button>
+        </div>
+        <p class="cycle-info">Siklus selesai: <strong id="breathCycles">0</strong></p>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUTTERFLY HUG -->
+    <section id="tab-butterfly" class="tab-panel">
+      <div class="card butterfly-card">
+        <h2>Butterfly Hug (Pelukan Kupu-Kupu)</h2>
+        <p class="muted">
+          Silangkan kedua tangan di depan dada hingga ujung jari menyentuh bahu/lengan atas. Tepuk bahu secara bergantian kiri dan kanan mengikuti irama di bawah ini.
+        </p>
+
+        <div class="tempo-row">
+          <span class="tempo-label">Kecepatan Tepukan:</span>
+          <button type="button" class="tempo-pill active" data-tempo="2200">Pelan &amp; Lembut (2,2 dtk)</button>
+          <button type="button" class="tempo-pill" data-tempo="1500">Ritme Stabil (1,5 dtk)</button>
+        </div>
+
+        <div class="butterfly-stage">
+          <div id="tapLeft" class="shoulder-pad">
+            <span class="pad-hand">🤚</span>
+            <span class="pad-text">Tepuk Kiri</span>
+          </div>
+          <div class="butterfly-center">
+            <div class="butterfly-emblem">🦋</div>
+            <span id="tapCounter" class="tap-counter">0 tepukan</span>
+          </div>
+          <div id="tapRight" class="shoulder-pad">
+            <span class="pad-hand">✋</span>
+            <span class="pad-text">Tepuk Kanan</span>
+          </div>
+        </div>
+
+        <blockquote class="butterfly-quote-box">
+          <p id="butterflyQuote" class="butterfly-quote">
+            "Tarik napas pelan, Teman. Kamu sudah bertahan sejauh ini, dan kamu tidak harus menyelesaikan semuanya hari ini."
+          </p>
+        </blockquote>
+
+        <div class="butterfly-controls">
+          <button type="button" id="toggleButterflyBtn" class="btn btn-primary">Mulai Sesi Pelukan</button>
+          <button type="button" id="nextQuoteBtn" class="btn btn-ghost">Baca Kalimat Lainnya</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Kala Tenang — Media Refleksi &amp; Regulasi Emosi Mandiri. Jika kamu membutuhkan bantuan profesional segera, jangan ragu menghubungi layanan konseling kampus atau tenaga profesional terdekat.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
